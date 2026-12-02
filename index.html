@@ -128,7 +128,69 @@ function setMode(m){mode=m;brush=m==='brush';canvas.style.pointerEvents=brush?'a
 document.getElementById('brushMode').onclick=()=>setMode('brush');
 document.getElementById('promptMode').onclick=()=>setMode('prompt');
 document.getElementById('reference').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('referenceStatus').textContent='Reference selected: '+f.name};
-document.getElementById('render').onclick=()=>{if(!source.files.length){status.textContent='Please upload a source image first.';return}if(!document.getElementById('prompt').value.trim()){status.textContent='Please describe the material or improvement you want.';return}status.textContent='Your image and instructions are ready. The AI backend and mask processing must be connected before rendering.'};
+
+document.getElementById('render').onclick=async()=>{
+  const file=source.files[0];
+  const promptText=document.getElementById('prompt').value.trim();
+
+  if(!file){
+    status.textContent='Please upload a source image first.';
+    return;
+  }
+  if(!promptText){
+    status.textContent='Please describe the material or improvement you want.';
+    return;
+  }
+
+  const button=document.getElementById('render');
+  button.disabled=true;
+  button.textContent='GENERATING...';
+  status.textContent='Uploading image and generating render...';
+
+  try{
+    const data=new FormData();
+    data.append('image',file);
+    data.append('prompt',promptText);
+
+    const ref=document.getElementById('reference').files[0];
+    if(ref) data.append('reference',ref);
+
+    const response=await fetch('/api/render',{
+      method:'POST',
+      body:data
+    });
+
+    const result=await response.json();
+
+    if(!response.ok) throw new Error(result.detail||'Rendering failed.');
+    if(!result.image) throw new Error('No image returned.');
+
+    const url='data:image/png;base64,'+result.image;
+
+    let panel=document.getElementById('resultPanel');
+
+    if(!panel){
+      panel=document.createElement('div');
+      panel.id='resultPanel';
+      panel.className='panel';
+      panel.innerHTML='<h2>AI RESULT</h2><img id="resultImage" style="width:100%;border-radius:8px"><br><a id="downloadResult" download="render-ai-studio-result.png">DOWNLOAD IMAGE</a>';
+      document.querySelector('main').appendChild(panel);
+    }
+
+    document.getElementById('resultImage').src=url;
+    document.getElementById('downloadResult').href=url;
+
+    status.textContent='Render completed successfully.';
+    panel.scrollIntoView({behavior:'smooth'});
+
+  }catch(error){
+    status.textContent='Error: '+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent='PREPARE AI RENDER';
+  }
+};
+
 </script>
 </body>
 </html>
