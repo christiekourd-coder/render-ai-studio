@@ -449,155 +449,219 @@ footer {
 </style>
 </head>
 <body>
-<header><div class="logo">RENDER <span>AI</span> STUDIO</div><div class="muted">PRO ARCHITECTURAL WORKSPACE</div></header>
-<main>
-<div class="eyebrow">AI ARCHITECTURAL VISUALIZATION</div>
-<h1>Transform your design.</h1>
-<p class="intro">Enhance materials, refine textures and create photorealistic interiors while respecting your original design.</p>
-<div class="layout">
-<section>
-<div class="panel">
-<h2>01 / SOURCE IMAGE</h2>
-<div class="upload" id="preview">
-<div class="empty"><div style="font-size:35px">＋</div><h2>Upload your render</h2><p class="muted">SketchUp · V-Ray · D5 · JPG · PNG · WEBP</p><label class="filebtn" for="source">Choose image</label><input id="source" type="file" accept="image/*"></div>
-<img id="sourcePreview" alt="Source render"><canvas id="mask"></canvas>
-</div>
-<div class="tools"><button class="secondary" id="toggleBrush">Brush: OFF</button><button class="secondary" id="clearMask">Clear mask</button></div>
-<label class="field">Brush size</label><input type="range" id="brushSize" min="5" max="80" value="25">
-<div class="status" id="brushStatus">Upload an image to start selecting surfaces.</div>
-</div>
-<div class="panel">
-<h2>02 / MATERIAL REFERENCE</h2>
-<label class="filebtn secondary" for="reference">＋ Add material reference</label>
-<input id="reference" type="file" accept="image/*">
-<div class="status" id="referenceStatus">Upload a real wood, marble, stone, fabric or metal reference.</div>
-</div>
-<div class="panel">
-<h2>03 / DESIGN PRESERVATION</h2>
-<div class="checks">
-<label><input type="checkbox" checked> Geometry</label>
-<label><input type="checkbox" checked> Camera angle</label>
-<label><input type="checkbox" checked> Composition</label>
-<label><input type="checkbox" checked> Furniture layout</label>
-</div>
-<p class="muted">Balanced preservation: improve realism while respecting the original design.</p>
-</div>
-</section>
-<aside>
-<div class="panel">
-<h2>04 / EDITING MODE</h2>
-<div class="tabs"><button class="tab active" id="brushMode">Brush Editing</button><button class="tab" id="promptMode">Text Editing</button></div>
-<div class="status" id="modeDescription">Mark a surface with the brush and describe the desired change.</div>
-<label class="field">Material category</label>
-<select id="material"><option>Wood / Natural veneer</option><option>Marble / Natural stone</option><option>Concrete / Plaster</option><option>Fabric / Upholstery</option><option>Metal / Aluminium</option><option>Glass / Mirror</option><option>Custom material</option></select>
-<label class="field">Desired material / finish</label>
-<textarea id="prompt" placeholder="Example: Natural oak veneer, realistic grain, subtle pores and matte finish."></textarea>
-<label class="field">Material finish</label>
-<select id="finish"><option>Natural matte</option><option>Ultra matte</option><option>Satin</option><option>Glossy lacquer</option><option>Polished</option><option>Brushed texture</option></select>
-</div>
-<div class="panel">
-<h2>05 / MATERIAL ENHANCEMENT</h2>
-<div class="checks">
-<label><input type="checkbox" checked> Texture detail</label>
-<label><input type="checkbox" checked> Realistic roughness</label>
-<label><input type="checkbox" checked> Surface depth</label>
-<label><input type="checkbox" checked> Reflections</label>
-</div>
-<label class="field">Detail enhancement</label>
-<select id="detail"><option>High</option><option>Maximum</option><option>Balanced</option></select>
-</div>
-<div class="panel">
-<h2>06 / LIGHTING & ATMOSPHERE</h2>
-<label class="field">Lighting</label>
-<select id="lighting"><option>Natural daylight</option><option>Soft afternoon light</option><option>Warm evening ambience</option><option>Architectural studio lighting</option></select>
-<label class="field">Color temperature</label>
-<select id="temperature"><option>3000K - Warm</option><option>4000K - Neutral</option><option>5000K - Daylight</option><option>6500K - Cool daylight</option></select>
-<button class="run" id="render">PREPARE AI RENDER</button>
-<div class="status" id="status">Prototype only. AI rendering service is not connected yet.</div>
-</div>
-</aside>
-</div>
+
+<header>
+  <div class="logo">RENDER <span>AI</span> STUDIO</div>
+  <nav style="display:flex;gap:26px;align-items:center;font-size:11px;letter-spacing:1px">
+    <a href="#" style="color:#c6a875;text-decoration:none">HOME</a>
+    <a href="#features" style="color:#aaa397;text-decoration:none">FEATURES</a>
+    <a href="#workspace" style="color:#aaa397;text-decoration:none">WORKSPACE</a>
+  </nav>
+</header>
+
+<main style="max-width:1180px;text-align:center">
+
+  <div class="eyebrow">THE FUTURE OF ARCHITECTURAL VISUALIZATION</div>
+
+  <h1 style="font-size:clamp(42px,6vw,68px);letter-spacing:3px;margin:22px 0 12px">
+    RENDER AI STUDIO
+  </h1>
+
+  <p class="intro" style="max-width:650px;margin:0 auto 38px">
+    Transform your architectural renders into photorealistic imagery.
+    Refine materials, enhance lighting and elevate every detail.
+  </p>
+
+  <div class="panel" style="max-width:850px;margin:0 auto 30px;padding:28px">
+    <h2 style="text-align:center">UPLOAD YOUR IMAGE</h2>
+
+    <div class="upload" id="preview" style="min-height:360px">
+      <div class="empty">
+        <div style="font-size:48px;color:#c6a875;margin-bottom:12px">＋</div>
+        <h2 style="border:0;padding:0;margin:0 0 10px;color:#f3efe7;letter-spacing:1px">
+          Drop your render here
+        </h2>
+        <p class="muted">SketchUp · V-Ray · D5 Render · JPG · PNG · WEBP</p>
+        <label class="filebtn" for="source">CHOOSE IMAGE</label>
+        <input id="source" type="file" accept="image/*">
+      </div>
+      <img id="sourcePreview" alt="Source render">
+      <canvas id="mask"></canvas>
+    </div>
+
+    <div class="tools" style="justify-content:center">
+      <button class="secondary" id="toggleBrush">Brush: OFF</button>
+      <button class="secondary" id="clearMask">Clear mask</button>
+    </div>
+
+    <div style="max-width:300px;margin:18px auto 0;text-align:left">
+      <label class="field">Brush size</label>
+      <input type="range" id="brushSize" min="5" max="80" value="25">
+    </div>
+
+    <div class="status" id="brushStatus">
+      Upload an image to start selecting surfaces.
+    </div>
+  </div>
+
+  <section id="features" style="margin:55px auto 65px">
+    <div class="eyebrow">POWERFUL AI TOOLS</div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:28px">
+
+      <div class="panel">
+        <div style="font-size:27px;color:#c6a875">◇</div>
+        <h2 style="border:0;padding:0;margin:12px 0">MATERIALS</h2>
+        <p class="muted">Replace wood, marble, stone and finishes.</p>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:27px;color:#c6a875">✧</div>
+        <h2 style="border:0;padding:0;margin:12px 0">AI EDITING</h2>
+        <p class="muted">Edit selected surfaces with text or brush.</p>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:27px;color:#c6a875">◉</div>
+        <h2 style="border:0;padding:0;margin:12px 0">ENHANCE</h2>
+        <p class="muted">Improve realism, detail and lighting.</p>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:27px;color:#c6a875">▧</div>
+        <h2 style="border:0;padding:0;margin:12px 0">PBR TEXTURES</h2>
+        <p class="muted">Create realistic material textures.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="workspace" style="text-align:left;border-top:1px solid rgba(198,168,117,.25);padding-top:45px">
+    <div class="eyebrow">CUSTOMIZE YOUR RESULT</div>
+    <h1 style="font-size:32px;margin:12px 0 28px">AI Editing Workspace</h1>
+
+    <div class="layout">
+
+      <section>
+
+        <div class="panel">
+          <h2>01 / MATERIAL REFERENCE</h2>
+          <label class="filebtn secondary" for="reference">＋ ADD MATERIAL REFERENCE</label>
+          <input id="reference" type="file" accept="image/*">
+          <div class="status" id="referenceStatus">
+            Upload a real wood, marble, stone, fabric or metal reference.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>02 / DESIGN PRESERVATION</h2>
+          <div class="checks">
+            <label><input type="checkbox" checked> Geometry</label>
+            <label><input type="checkbox" checked> Camera angle</label>
+            <label><input type="checkbox" checked> Composition</label>
+            <label><input type="checkbox" checked> Furniture layout</label>
+          </div>
+          <p class="muted">
+            Balanced preservation: improve realism while respecting the original design.
+          </p>
+        </div>
+
+      </section>
+
+      <aside>
+
+        <div class="panel">
+          <h2>03 / EDITING MODE</h2>
+
+          <div class="tabs">
+            <button class="tab active" id="brushMode">Brush Editing</button>
+            <button class="tab" id="promptMode">Text Editing</button>
+          </div>
+
+          <div class="status" id="modeDescription">
+            Mark a surface with the brush and describe the desired change.
+          </div>
+
+          <label class="field">Material category</label>
+          <select id="material">
+            <option>Wood / Natural veneer</option>
+            <option>Marble / Natural stone</option>
+            <option>Concrete / Plaster</option>
+            <option>Fabric / Upholstery</option>
+            <option>Metal / Aluminium</option>
+            <option>Glass / Mirror</option>
+            <option>Custom material</option>
+          </select>
+
+          <label class="field">Desired material / finish</label>
+          <textarea id="prompt" placeholder="Example: Natural oak veneer, realistic grain, subtle pores and matte finish."></textarea>
+
+          <label class="field">Material finish</label>
+          <select id="finish">
+            <option>Natural matte</option>
+            <option>Ultra matte</option>
+            <option>Satin</option>
+            <option>Glossy lacquer</option>
+            <option>Polished</option>
+            <option>Brushed texture</option>
+          </select>
+        </div>
+
+        <div class="panel">
+          <h2>04 / MATERIAL ENHANCEMENT</h2>
+
+          <div class="checks">
+            <label><input type="checkbox" checked> Texture detail</label>
+            <label><input type="checkbox" checked> Realistic roughness</label>
+            <label><input type="checkbox" checked> Surface depth</label>
+            <label><input type="checkbox" checked> Reflections</label>
+          </div>
+
+          <label class="field">Detail enhancement</label>
+          <select id="detail">
+            <option>High</option>
+            <option>Maximum</option>
+            <option>Balanced</option>
+          </select>
+        </div>
+
+        <div class="panel">
+          <h2>05 / LIGHTING & ATMOSPHERE</h2>
+
+          <label class="field">Lighting</label>
+          <select id="lighting">
+            <option>Natural daylight</option>
+            <option>Soft afternoon light</option>
+            <option>Warm evening ambience</option>
+            <option>Architectural studio lighting</option>
+          </select>
+
+          <label class="field">Color temperature</label>
+          <select id="temperature">
+            <option>3000K - Warm</option>
+            <option>4000K - Neutral</option>
+            <option>5000K - Daylight</option>
+            <option>6500K - Cool daylight</option>
+          </select>
+
+          <button class="run" id="render">PREPARE AI RENDER</button>
+
+          <div class="status" id="status">
+            Ready to generate your AI render.
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
 </main>
-<footer>RENDER AI STUDIO · MATERIAL INTELLIGENCE · ARCHITECTURAL AI</footer>
-<script>
-const source=document.getElementById('source'),preview=document.getElementById('preview'),img=document.getElementById('sourcePreview'),canvas=document.getElementById('mask'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
-let brush=false,drawing=false,mode='brush';
-function resizeCanvas(){if(!img.naturalWidth)return;const r=img.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round'}
-source.addEventListener('change',()=>{const f=source.files[0];if(!f)return;img.onload=()=>{preview.classList.add('ready');resizeCanvas();document.getElementById('brushStatus').textContent='Image ready. Enable Brush Editing to mark a surface.'};img.src=URL.createObjectURL(f)});
-window.addEventListener('resize',resizeCanvas);
-function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{if(!brush||mode!=='brush')return;drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle='rgba(198,221,169,.65)';ctx.lineWidth=Number(document.getElementById('brushSize').value);ctx.lineTo(p.x,p.y);ctx.stroke()});
-canvas.addEventListener('pointerup',()=>drawing=false);
-canvas.addEventListener('pointercancel',()=>drawing=false);
-document.getElementById('toggleBrush').onclick=()=>{brush=!brush;canvas.style.pointerEvents=brush?'auto':'none';document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');document.getElementById('brushStatus').textContent=brush?'Paint over the surface you want to edit.':'Brush selection disabled.'};
-document.getElementById('clearMask').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
-function setMode(m){mode=m;brush=m==='brush';canvas.style.pointerEvents=brush?'auto':'none';document.getElementById('brushMode').classList.toggle('active',m==='brush');document.getElementById('promptMode').classList.toggle('active',m==='prompt');document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');document.getElementById('modeDescription').textContent=m==='brush'?'Mark a surface with the brush and describe the desired change.':'Describe the surface or material you want to change.'}
-document.getElementById('brushMode').onclick=()=>setMode('brush');
-document.getElementById('promptMode').onclick=()=>setMode('prompt');
-document.getElementById('reference').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('referenceStatus').textContent='Reference selected: '+f.name};
 
-document.getElementById('render').onclick=async()=>{
-  const file=source.files[0];
-  const promptText=document.getElementById('prompt').value.trim();
+<footer>
+  RENDER AI STUDIO · MATERIAL INTELLIGENCE · ARCHITECTURAL AI
+</footer>
 
-  if(!file){
-    status.textContent='Please upload a source image first.';
-    return;
-  }
-  if(!promptText){
-    status.textContent='Please describe the material or improvement you want.';
-    return;
-  }
-
-  const button=document.getElementById('render');
-  button.disabled=true;
-  button.textContent='GENERATING...';
-  status.textContent='Uploading image and generating render...';
-
-  try{
-    const data=new FormData();
-    data.append('image',file);
-    data.append('prompt',promptText);
-
-    const ref=document.getElementById('reference').files[0];
-    if(ref) data.append('reference',ref);
-
-    const response=await fetch('/api/render',{
-      method:'POST',
-      body:data
-    });
-
-    const result=await response.json();
-
-    if(!response.ok) throw new Error(result.detail||'Rendering failed.');
-    if(!result.image) throw new Error('No image returned.');
-
-    const url='data:image/png;base64,'+result.image;
-
-    let panel=document.getElementById('resultPanel');
-
-    if(!panel){
-      panel=document.createElement('div');
-      panel.id='resultPanel';
-      panel.className='panel';
-      panel.innerHTML='<h2>AI RESULT</h2><img id="resultImage" style="width:100%;border-radius:8px"><br><a id="downloadResult" download="render-ai-studio-result.png">DOWNLOAD IMAGE</a>';
-      document.querySelector('main').appendChild(panel);
-    }
-
-    document.getElementById('resultImage').src=url;
-    document.getElementById('downloadResult').href=url;
-
-    status.textContent='Render completed successfully.';
-    panel.scrollIntoView({behavior:'smooth'});
-
-  }catch(error){
-    status.textContent='Error: '+error.message;
-  }finally{
-    button.disabled=false;
-    button.textContent='PREPARE AI RENDER';
-  }
-};
 
 </script>
 </body>
