@@ -155,4 +155,4 @@ async def render_image(
             detail=f"Image processing failed: {str(exc)}"
         )
 
-        )
+    
