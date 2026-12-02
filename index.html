@@ -662,7 +662,159 @@ footer {
   RENDER AI STUDIO · MATERIAL INTELLIGENCE · ARCHITECTURAL AI
 </footer>
 
+<script>
+const source=document.getElementById('source'),
+preview=document.getElementById('preview'),
+img=document.getElementById('sourcePreview'),
+canvas=document.getElementById('mask'),
+ctx=canvas.getContext('2d'),
+status=document.getElementById('status');
 
+let brush=false,drawing=false,mode='brush';
+
+function resizeCanvas(){
+  if(!img.naturalWidth)return;
+  const r=img.getBoundingClientRect(),
+  d=window.devicePixelRatio||1;
+  canvas.width=r.width*d;
+  canvas.height=r.height*d;
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+}
+
+source.addEventListener('change',()=>{
+  const f=source.files[0];
+  if(!f)return;
+  img.onload=()=>{
+    preview.classList.add('ready');
+    resizeCanvas();
+    document.getElementById('brushStatus').textContent=
+      'Image ready. Enable Brush Editing to mark a surface.';
+  };
+  img.src=URL.createObjectURL(f);
+});
+
+window.addEventListener('resize',resizeCanvas);
+
+function pos(e){
+  const r=canvas.getBoundingClientRect();
+  return{x:e.clientX-r.left,y:e.clientY-r.top};
+}
+
+canvas.addEventListener('pointerdown',e=>{
+  if(!brush||mode!=='brush')return;
+  drawing=true;
+  canvas.setPointerCapture(e.pointerId);
+  const p=pos(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x,p.y);
+});
+
+canvas.addEventListener('pointermove',e=>{
+  if(!drawing)return;
+  const p=pos(e);
+  ctx.strokeStyle='rgba(198,221,169,.65)';
+  ctx.lineWidth=Number(document.getElementById('brushSize').value);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+
+document.getElementById('toggleBrush').onclick=()=>{
+  brush=!brush;
+  canvas.style.pointerEvents=brush?'auto':'none';
+  document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');
+  document.getElementById('brushStatus').textContent=
+    brush?'Paint over the surface you want to edit.':'Brush selection disabled.';
+};
+
+document.getElementById('clearMask').onclick=()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+};
+
+function setMode(m){
+  mode=m;
+  brush=m==='brush';
+  canvas.style.pointerEvents=brush?'auto':'none';
+  document.getElementById('brushMode').classList.toggle('active',m==='brush');
+  document.getElementById('promptMode').classList.toggle('active',m==='prompt');
+  document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');
+  document.getElementById('modeDescription').textContent=
+    m==='brush'?'Mark a surface with the brush and describe the desired change.':'Describe the surface or material you want to change.';
+}
+
+document.getElementById('brushMode').onclick=()=>setMode('brush');
+document.getElementById('promptMode').onclick=()=>setMode('prompt');
+
+document.getElementById('reference').onchange=e=>{
+  const f=e.target.files[0];
+  if(f)document.getElementById('referenceStatus').textContent='Reference selected: '+f.name;
+};
+
+document.getElementById('render').onclick=async()=>{
+  const file=source.files[0];
+  const promptText=document.getElementById('prompt').value.trim();
+
+  if(!file){
+    status.textContent='Please upload a source image first.';
+    return;
+  }
+
+  if(!promptText){
+    status.textContent='Please describe the material or improvement you want.';
+    return;
+  }
+
+  const button=document.getElementById('render');
+  button.disabled=true;
+  button.textContent='GENERATING...';
+  status.textContent='Uploading image and generating render...';
+
+  try{
+    const data=new FormData();
+    data.append('image',file);
+    data.append('prompt',promptText);
+
+    const ref=document.getElementById('reference').files[0];
+    if(ref)data.append('reference',ref);
+
+    const response=await fetch('/api/render',{
+      method:'POST',
+      body:data
+    });
+
+    const result=await response.json();
+
+    if(!response.ok)throw new Error(result.detail||'Rendering failed.');
+    if(!result.image)throw new Error('No image returned.');
+
+    const url='data:image/png;base64,'+result.image;
+    let panel=document.getElementById('resultPanel');
+
+    if(!panel){
+      panel=document.createElement('div');
+      panel.id='resultPanel';
+      panel.className='panel';
+      panel.innerHTML='<h2>AI RESULT</h2><img id="resultImage" style="width:100%;border-radius:8px"><br><a id="downloadResult" download="render-ai-studio-result.png">DOWNLOAD IMAGE</a>';
+      document.querySelector('main').appendChild(panel);
+    }
+
+    document.getElementById('resultImage').src=url;
+    document.getElementById('downloadResult').href=url;
+    status.textContent='Render completed successfully.';
+    panel.scrollIntoView({behavior:'smooth'});
+
+  }catch(error){
+    status.textContent='Error: '+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent='PREPARE AI RENDER';
+  }
+};
 </script>
+
 </body>
 </html>
