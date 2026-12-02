@@ -148,8 +148,11 @@ async def render_image(
 
     except HTTPException:
         raise
-    except Exception:
+    
+    except Exception as exc:
         raise HTTPException(
             status_code=502,
-            detail="Image processing failed. Check the server logs."
+            detail=f"Image processing failed: {str(exc)}"
+        )
+
         )
