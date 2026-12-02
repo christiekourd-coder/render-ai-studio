@@ -1,5 +1,6 @@
 import os
 import base64
+from fastapi.responses import FileResponse
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
@@ -31,10 +32,8 @@ def read_image(upload: UploadFile):
 
 @app.get("/")
 def home():
-    return {
-        "name": "RENDER AI STUDIO",
-        "status": "online"
-    }
+    return FileResponse("index.html")
+    
 
 @app.get("/health")
 def health():
