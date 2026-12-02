@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENDER AI STUDIO</title>
+<style>
+:root{--bg:#101310;--panel:#191e19;--line:#343c34;--text:#f1f3ed;--muted:#9da79b;--accent:#c6dda9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.logo{letter-spacing:3px;font-weight:bold}.logo span{color:var(--accent)}
+main{max-width:1200px;margin:40px auto;padding:0 20px}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(34px,5vw,52px);margin:14px 0}
+.intro,.muted{color:var(--muted);line-height:1.6}
+.layout{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;margin-top:32px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:14px;margin:0 0 16px}
+.field{display:block;color:var(--muted);font-size:12px;margin:17px 0 7px}
+select,textarea{width:100%;padding:12px;background:#111611;color:white;border:1px solid #394239;border-radius:7px}
+textarea{min-height:90px;font-family:Arial}
+button,.filebtn{background:var(--accent);color:#182016;border:0;border-radius:7px;padding:12px 16px;font-weight:bold;cursor:pointer;font-size:12px}
+.secondary{background:#293229;color:white;border:1px solid #485248}
+input[type=file]{display:none}
+.upload{min-height:300px;border:1px dashed #596558;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;position:relative;background:#141914;overflow:hidden}
+.upload img{max-width:100%;max-height:430px;object-fit:contain;display:none}
+.upload.ready img{display:block}
+.upload.ready .empty{display:none}
+#mask{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none}
+.tabs,.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{background:#111611;color:var(--muted);border:1px solid var(--line)}
+.tab.active{border-color:var(--accent);color:var(--accent)}
+.checks label{font-size:12px;border:1px solid var(--line);padding:10px;border-radius:7px}
+input[type=checkbox]{accent-color:var(--accent)}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.status{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5;min-height:18px}
+.run{width:100%;padding:15px;margin-top:20px}
+footer{padding:24px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">RENDER <span>AI</span> STUDIO</div><div class="muted">PRO ARCHITECTURAL WORKSPACE</div></header>
+<main>
+<div class="eyebrow">AI ARCHITECTURAL VISUALIZATION</div>
+<h1>Transform your design.</h1>
+<p class="intro">Enhance materials, refine textures and create photorealistic interiors while respecting your original design.</p>
+<div class="layout">
+<section>
+<div class="panel">
+<h2>01 / SOURCE IMAGE</h2>
+<div class="upload" id="preview">
+<div class="empty"><div style="font-size:35px">＋</div><h2>Upload your render</h2><p class="muted">SketchUp · V-Ray · D5 · JPG · PNG · WEBP</p><label class="filebtn" for="source">Choose image</label><input id="source" type="file" accept="image/*"></div>
+<img id="sourcePreview" alt="Source render"><canvas id="mask"></canvas>
+</div>
+<div class="tools"><button class="secondary" id="toggleBrush">Brush: OFF</button><button class="secondary" id="clearMask">Clear mask</button></div>
+<label class="field">Brush size</label><input type="range" id="brushSize" min="5" max="80" value="25">
+<div class="status" id="brushStatus">Upload an image to start selecting surfaces.</div>
+</div>
+<div class="panel">
+<h2>02 / MATERIAL REFERENCE</h2>
+<label class="filebtn secondary" for="reference">＋ Add material reference</label>
+<input id="reference" type="file" accept="image/*">
+<div class="status" id="referenceStatus">Upload a real wood, marble, stone, fabric or metal reference.</div>
+</div>
+<div class="panel">
+<h2>03 / DESIGN PRESERVATION</h2>
+<div class="checks">
+<label><input type="checkbox" checked> Geometry</label>
+<label><input type="checkbox" checked> Camera angle</label>
+<label><input type="checkbox" checked> Composition</label>
+<label><input type="checkbox" checked> Furniture layout</label>
+</div>
+<p class="muted">Balanced preservation: improve realism while respecting the original design.</p>
+</div>
+</section>
+<aside>
+<div class="panel">
+<h2>04 / EDITING MODE</h2>
+<div class="tabs"><button class="tab active" id="brushMode">Brush Editing</button><button class="tab" id="promptMode">Text Editing</button></div>
+<div class="status" id="modeDescription">Mark a surface with the brush and describe the desired change.</div>
+<label class="field">Material category</label>
+<select id="material"><option>Wood / Natural veneer</option><option>Marble / Natural stone</option><option>Concrete / Plaster</option><option>Fabric / Upholstery</option><option>Metal / Aluminium</option><option>Glass / Mirror</option><option>Custom material</option></select>
+<label class="field">Desired material / finish</label>
+<textarea id="prompt" placeholder="Example: Natural oak veneer, realistic grain, subtle pores and matte finish."></textarea>
+<label class="field">Material finish</label>
+<select id="finish"><option>Natural matte</option><option>Ultra matte</option><option>Satin</option><option>Glossy lacquer</option><option>Polished</option><option>Brushed texture</option></select>
+</div>
+<div class="panel">
+<h2>05 / MATERIAL ENHANCEMENT</h2>
+<div class="checks">
+<label><input type="checkbox" checked> Texture detail</label>
+<label><input type="checkbox" checked> Realistic roughness</label>
+<label><input type="checkbox" checked> Surface depth</label>
+<label><input type="checkbox" checked> Reflections</label>
+</div>
+<label class="field">Detail enhancement</label>
+<select id="detail"><option>High</option><option>Maximum</option><option>Balanced</option></select>
+</div>
+<div class="panel">
+<h2>06 / LIGHTING & ATMOSPHERE</h2>
+<label class="field">Lighting</label>
+<select id="lighting"><option>Natural daylight</option><option>Soft afternoon light</option><option>Warm evening ambience</option><option>Architectural studio lighting</option></select>
+<label class="field">Color temperature</label>
+<select id="temperature"><option>3000K - Warm</option><option>4000K - Neutral</option><option>5000K - Daylight</option><option>6500K - Cool daylight</option></select>
+<button class="run" id="render">PREPARE AI RENDER</button>
+<div class="status" id="status">Prototype only. AI rendering service is not connected yet.</div>
+</div>
+</aside>
+</div>
+</main>
+<footer>RENDER AI STUDIO · MATERIAL INTELLIGENCE · ARCHITECTURAL AI</footer>
+<script>
+const source=document.getElementById('source'),preview=document.getElementById('preview'),img=document.getElementById('sourcePreview'),canvas=document.getElementById('mask'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
+let brush=false,drawing=false,mode='brush';
+function resizeCanvas(){if(!img.naturalWidth)return;const r=img.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round'}
+source.addEventListener('change',()=>{const f=source.files[0];if(!f)return;img.onload=()=>{preview.classList.add('ready');resizeCanvas();document.getElementById('brushStatus').textContent='Image ready. Enable Brush Editing to mark a surface.'};img.src=URL.createObjectURL(f)});
+window.addEventListener('resize',resizeCanvas);
+function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{if(!brush||mode!=='brush')return;drawing=true;canvas.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle='rgba(198,221,169,.65)';ctx.lineWidth=Number(document.getElementById('brushSize').value);ctx.lineTo(p.x,p.y);ctx.stroke()});
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+document.getElementById('toggleBrush').onclick=()=>{brush=!brush;canvas.style.pointerEvents=brush?'auto':'none';document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');document.getElementById('brushStatus').textContent=brush?'Paint over the surface you want to edit.':'Brush selection disabled.'};
+document.getElementById('clearMask').onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);
+function setMode(m){mode=m;brush=m==='brush';canvas.style.pointerEvents=brush?'auto':'none';document.getElementById('brushMode').classList.toggle('active',m==='brush');document.getElementById('promptMode').classList.toggle('active',m==='prompt');document.getElementById('toggleBrush').textContent='Brush: '+(brush?'ON':'OFF');document.getElementById('modeDescription').textContent=m==='brush'?'Mark a surface with the brush and describe the desired change.':'Describe the surface or material you want to change.'}
+document.getElementById('brushMode').onclick=()=>setMode('brush');
+document.getElementById('promptMode').onclick=()=>setMode('prompt');
+document.getElementById('reference').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('referenceStatus').textContent='Reference selected: '+f.name};
+document.getElementById('render').onclick=()=>{if(!source.files.length){status.textContent='Please upload a source image first.';return}if(!document.getElementById('prompt').value.trim()){status.textContent='Please describe the material or improvement you want.';return}status.textContent='Your image and instructions are ready. The AI backend and mask processing must be connected before rendering.'};
+</script>
+</body>
+</html>
