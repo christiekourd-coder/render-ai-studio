@@ -683,53 +683,33 @@ function resizeCanvas(){
   ctx.lineJoin='round';
 }
 
-source.addEventListener('change', async (e) => {
+source.addEventListener('change', (e) => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
 
-  status.textContent = 'Loading image...';
-
   if (!f.type.startsWith('image/')) {
-    status.textContent = 'Please select a PNG, JPG or WEBP image.';
-    source.value = '';
+    status.textContent = 'Please select an image file.';
     return;
   }
 
-  try {
-    const objectUrl = URL.createObjectURL(f);
+  status.textContent = 'Loading image...';
 
-    img.onload = () => {
-      preview.classList.add('ready');
-      resizeCanvas();
-      document.getElementById('brushStatus').textContent =
-        'Image ready. Enable Brush Editing to mark a surface.';
-      status.textContent = 'Image loaded successfully.';
-      URL.revokeObjectURL(objectUrl);
-    };
-
-    img.onerror = () => {
-      status.textContent = 'Could not load this image. Please try another file.';
-      URL.revokeObjectURL(objectUrl);
-    };
-
-    img.src = objectUrl;
-
-  } catch (error) {
-    status.textContent = 'Image loading failed. Please try again.';
-    console.error(error);
-  }
-});
-  const f=source.files[0];
-  if(!f)return;
-  img.onload=()=>{
+  img.onload = () => {
     preview.classList.add('ready');
     resizeCanvas();
-    document.getElementById('brushStatus').textContent=
-      'Image ready. Enable Brush Editing to mark a surface.';
-  };
-  img.src=URL.createObjectURL(f);
-});
 
+    document.getElementById('brushStatus').textContent =
+      'Image ready. Enable Brush Editing to mark a surface.';
+
+    status.textContent = 'Image loaded successfully.';
+  };
+
+  img.onerror = () => {
+    status.textContent = 'Image loading failed. Please try another file.';
+  };
+
+  img.src = URL.createObjectURL(f);
+});
 window.addEventListener('resize',resizeCanvas);
 
 function pos(e){
