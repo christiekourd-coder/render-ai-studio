@@ -735,14 +735,12 @@ source.addEventListener('change', (e) => {
 
     status.textContent = 'Image loaded successfully.';
   };
-    preview.classList.add('ready');
-    resizeCanvas();
 
-    document.getElementById('brushStatus').textContent =
-      'Image ready. Enable Brush Editing to mark a surface.';
 
-    status.textContent = 'Image loaded successfully.';
-  };
+
+
+
+
 
   img.onerror = () => {
     status.textContent = 'Image loading failed. Please try another file.';
