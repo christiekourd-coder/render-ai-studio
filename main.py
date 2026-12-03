@@ -1,6 +1,6 @@
 import os
 import base64
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
@@ -35,7 +35,31 @@ def home():
     return FileResponse("index.html")
     
 
-@app.get("/health")
+
+@app.get("/robots.txt")
+def robots():
+    return Response(
+        content="""User-agent: *
+Allow: /
+
+Sitemap: https://render-ai-studio.onrender.com/sitemap.xml
+""",
+        media_type="text/plain"
+    )
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    return Response(
+        content="""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://render-ai-studio.onrender.com/</loc>
+  </url>
+</urlset>""",
+        media_type="application/xml"
+    )
+
 def health():
     return {"status": "ok"}
 
